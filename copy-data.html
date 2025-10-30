@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Copy Data Between Ports</title>
+</head>
+<body>
+    <h2>APIIV Data Transfer Tool</h2>
+    <button onclick="copyData()">Copy Data from Main Site to Admin</button>
+    <div id="result"></div>
+
+    <script>
+        function copyData() {
+            // Get data from main website storage
+            const data = localStorage.getItem('apiiv_inquiries');
+            
+            if (data) {
+                const inquiries = JSON.parse(data);
+                console.log('Found inquiries:', inquiries.length);
+                
+                // Copy to admin dashboard storage key
+                localStorage.setItem('apiiv_inquiries', data);
+                
+                document.getElementById('result').innerHTML = 
+                    `<p style="color: green;">✅ Copied ${inquiries.length} inquiries successfully!</p>
+                     <p>Now refresh your admin dashboard to see the data.</p>`;
+            } else {
+                document.getElementById('result').innerHTML = 
+                    '<p style="color: red;">❌ No data found. Submit some forms first.</p>';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "apiiv-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install-all": "cd main-website && npm install && cd ../admin-dashboard && npm install",
+    "dev": "concurrently \"cd main-website && npm start\" \"cd admin-dashboard && npm start\"",
+    "build-all": "cd main-website && npm run build && cd ../admin-dashboard && npm run build",
+    "backend": "cd java-backend && mvn spring-boot:run",
+    "start-all": "concurrently \"cd java-backend && mvn spring-boot:run\" \"cd main-website && npm start\" \"cd admin-dashboard && npm start\""
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}

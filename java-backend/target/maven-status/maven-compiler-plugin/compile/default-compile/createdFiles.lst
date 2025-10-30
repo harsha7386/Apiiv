@@ -1,0 +1,4 @@
+com\apiiv\repository\InquiryRepository.class
+com\apiiv\controller\InquiryController.class
+com\apiiv\ApiivBackendApplication.class
+com\apiiv\model\Inquiry.class

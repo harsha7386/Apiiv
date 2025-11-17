@@ -253,7 +253,7 @@ const Home = () => {
                 <i className="fas fa-globe"></i>
                 <div>
                   <h4>Website</h4>
-                  <p>apiivsolutions@apiiv.com</p>
+                  <p>apiiv.in</p>
                 </div>
               </div>
             </div>

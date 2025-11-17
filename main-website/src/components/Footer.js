@@ -27,7 +27,7 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Contact Info</h4>
             <p><i className="fas fa-envelope"></i> infosolutions@apiiv.in</p>
-            <p><i className="fas fa-globe"></i> apiivsolutions@apiiv.com</p>
+            <p><i className="fas fa-globe"></i> apiiv.in</p>
           </div>
         </div>
         

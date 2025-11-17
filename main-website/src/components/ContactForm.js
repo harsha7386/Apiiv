@@ -28,20 +28,9 @@ const ContactForm = () => {
     console.log('Form data being submitted:', formData);
     
     try {
-      // Save to localStorage for admin dashboard
-      const inquiries = JSON.parse(localStorage.getItem('apiiv_inquiries') || '[]');
-      const newInquiry = {
-        ...formData,
-        id: Date.now(),
-        timestamp: new Date().toISOString(),
-        status: 'new'
-      };
-      inquiries.push(newInquiry);
-      localStorage.setItem('apiiv_inquiries', JSON.stringify(inquiries));
-      
-      // Send to Java backend
+      // Send to Java backend only
       try {
-        const response = await fetch('http://localhost:8080/api/inquiries', {
+        const response = await fetch('http://3.27.254.33:8080/api/inquiries', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -61,13 +50,7 @@ const ContactForm = () => {
       // Debug logging
       console.log('=== FORM SUBMISSION DEBUG ===');
       console.log('Form data:', formData);
-      console.log('New inquiry:', newInquiry);
-      console.log('Total inquiries after save:', inquiries.length);
-      console.log('localStorage data:', localStorage.getItem('apiiv_inquiries'));
-      console.log('sessionStorage data:', sessionStorage.getItem('apiiv_inquiries'));
       console.log('=== END DEBUG ===');
-      console.log('Data saved to localStorage:', newInquiry);
-      console.log('All inquiries:', inquiries);
 
       // Only send email if EmailJS is properly configured
       const serviceId = 'YOUR_SERVICE_ID';

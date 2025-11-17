@@ -13,26 +13,7 @@ const App = () => {
     // Auto-login for easier access
     setIsAuthenticated(true);
     
-    // Add test data for demonstration
-    const testData = [
-      {
-        id: Date.now(),
-        name: "Test User",
-        email: "test@example.com",
-        phone: "1234567890",
-        company: "Test Company",
-        message: "This is a test inquiry",
-        type: "hire",
-        timestamp: new Date().toISOString(),
-        status: "new"
-      }
-    ];
-    
-    // Only add test data if no real data exists
-    const existing = JSON.parse(localStorage.getItem('apiiv_inquiries') || '[]');
-    if (existing.length === 0) {
-      localStorage.setItem('apiiv_inquiries', JSON.stringify(testData));
-    }
+    // Removed test data - only show real data from backend
     
     loadInquiries();
     const interval = setInterval(loadInquiries, 3000);
@@ -43,21 +24,27 @@ const App = () => {
   const loadInquiries = async () => {
     try {
       // Load from Java backend
-      const response = await fetch('http://localhost:8080/api/inquiries');
+      console.log('🔄 Admin dashboard trying to fetch from backend...');
+      const response = await fetch('http://3.27.254.33:8080/api/inquiries');
+      console.log('📡 Response status:', response.status);
+      
       if (response.ok) {
         const data = await response.json();
-        console.log('✅ Admin loading from backend:', data.length);
+        console.log('✅ Admin loading from backend:', data.length, 'inquiries');
+        console.log('📊 Backend data:', data);
         setInquiries(data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
         return;
+      } else {
+        console.log('❌ Backend response not OK:', response.status, response.statusText);
       }
     } catch (error) {
-      console.log('❌ Backend not available');
+      console.log('❌ Backend fetch error:', error.message);
+      console.log('🔍 Full error:', error);
     }
     
-    // Fallback to localStorage
-    const stored = JSON.parse(localStorage.getItem('apiiv_inquiries') || '[]');
-    console.log('Admin loading from localStorage:', stored.length);
-    setInquiries(stored.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)));
+    // No fallback - admin dashboard should only show backend data
+    console.log('❌ Backend not available - showing empty list');
+    setInquiries([]);
   };
 
   const handleLogin = (e) => {
@@ -71,7 +58,7 @@ const App = () => {
 
   const updateInquiryStatus = async (id, status) => {
     try {
-      const response = await fetch(`http://localhost:8080/api/inquiries/${id}`, {
+      const response = await fetch(`http://3.27.254.33:8080/api/inquiries/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -89,19 +76,14 @@ const App = () => {
       }
     } catch (error) {
       console.error('❌ Error updating status:', error);
-      // Fallback to localStorage
-      const updated = inquiries.map(inquiry => 
-        inquiry.id === id ? { ...inquiry, status } : inquiry
-      );
-      setInquiries(updated);
-      localStorage.setItem('apiiv_inquiries', JSON.stringify(updated));
+      alert('Backend not available. Cannot update status.');
     }
   };
 
   const deleteInquiry = async (id) => {
     if (window.confirm('Delete this inquiry?')) {
       try {
-        const response = await fetch(`http://localhost:8080/api/inquiries/${id}`, {
+        const response = await fetch(`http://3.27.254.33:8080/api/inquiries/${id}`, {
           method: 'DELETE'
         });
         
@@ -115,10 +97,7 @@ const App = () => {
         }
       } catch (error) {
         console.error('❌ Error deleting inquiry:', error);
-        // Fallback to localStorage
-        const filtered = inquiries.filter(inquiry => inquiry.id !== id);
-        setInquiries(filtered);
-        localStorage.setItem('apiiv_inquiries', JSON.stringify(filtered));
+        alert('Backend not available. Cannot delete inquiry.');
       }
     }
   };
